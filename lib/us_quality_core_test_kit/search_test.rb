@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'date_search_validation'
+require_relative 'development_request_header'
 require_relative 'resource_search_param_checker'
 require_relative 'search_test_properties'
 require_relative 'well_known_code_systems'
@@ -830,6 +831,8 @@ module USQualityCoreTestKit
         else
           fhir_read(resource_type, resource_id)&.resource
         end
+      rescue DevelopmentRequestHeader::InvalidInput
+        raise
       rescue StandardError => e
         Inferno::Application['logger'].error("Unable to resolve reference #{reference}")
         Inferno::Application['logger'].error(e.full_message)
