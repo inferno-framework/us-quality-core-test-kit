@@ -1,4 +1,5 @@
 require_relative '../../version'
+require_relative '../../development_request_header'
 
 require_relative 'patient_group'
 require_relative 'adverse_event_group'
@@ -150,9 +151,17 @@ module USQualityCoreTestKit
           type: :auth_info,
           optional: true
 
+        input :development_request_header,
+          title: 'Development request header',
+          description: 'Optional header for development testing, e.g. `X-Test-Tenant: sandbox`. ' \
+                       'Inferno records this header and can forward it to other servers on page links or redirects. ' \
+                       'Leave this field blank for production testing.',
+          optional: true
+
         fhir_client do
           url :url
           auth_info :smart_auth_info
+          headers DevelopmentRequestHeader.for(runnable)
         end
 
         title 'US Quality Core FHIR API'
