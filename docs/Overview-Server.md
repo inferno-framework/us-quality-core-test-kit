@@ -5,7 +5,7 @@ implementation guide (IG) your server supports.
 | Server suite | Data in scope | Implementation guide |
 | --- | --- | --- |
 | US Quality Core Server v0.5.0 | USCDI+ Quality V1 | [2026 guide](https://fhir.org/guides/onc/us-quality-core/en/) · [Server CapabilityStatement](https://fhir.org/guides/onc/us-quality-core/en/CapabilityStatement-us-quality-core-server.html) |
-| US Quality Core Server v1.0.0-ballot | Draft USCDI+ Quality V2 | [Ballot guide](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/) · [Server CapabilityStatement](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/CapabilityStatement-us-quality-core-server.html) |
+| US Quality Core Server v1.0.0-ballot | USCDI+ Quality Draft V2 | [Ballot guide](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/) · [Server CapabilityStatement](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/CapabilityStatement-us-quality-core-server.html) |
 
 The tests check support for profiles with USCDI+ Quality-flagged elements and
 inherited US Core MustSupport elements. They also verify the `read` and

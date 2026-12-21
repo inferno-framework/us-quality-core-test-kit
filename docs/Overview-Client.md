@@ -6,7 +6,7 @@ client supports.
 | Client suite | Data in scope | Implementation guide |
 | --- | --- | --- |
 | US Quality Core Client v0.5.0 | [USCDI+ Quality V1](https://fhir.org/guides/onc/us-quality-core/en/uscdiquality.html) | [2026 guide](https://fhir.org/guides/onc/us-quality-core/en/) · [CapabilityStatements](https://fhir.org/guides/onc/us-quality-core/en/capability-statements.html) |
-| US Quality Core Client v1.0.0-ballot | [Draft USCDI+ Quality V2](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/uscdiquality.html) | [Ballot guide](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/) · [CapabilityStatements](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/capability-statements.html) |
+| US Quality Core Client v1.0.0-ballot | [USCDI+ Quality Draft V2](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/uscdiquality.html) | [Ballot guide](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/) · [CapabilityStatements](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/capability-statements.html) |
 
 The tests verify that the client can request profile-conformant data from
 Inferno using the read and search interactions described in the
