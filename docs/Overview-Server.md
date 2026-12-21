@@ -26,7 +26,7 @@ Provide the following inputs for the server under test.
   for the selected IG version.
 * For the v1.0.0-ballot CarePlan search tests, the **CarePlan Category Code**
   for the records you want to retrieve. The **Inferno Reference Server** preset
-  uses `assess-plan`.
+  sets the **CarePlan Category Code** input to `assess-plan`.
 
 ## Test Prerequisites
 
