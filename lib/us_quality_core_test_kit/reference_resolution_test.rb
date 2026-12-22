@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative 'fhir_resource_navigation'
+require_relative 'development_request_header'
 
 module USQualityCoreTestKit
   module ReferenceResolutionTest
@@ -150,11 +151,13 @@ module USQualityCoreTestKit
           end
 
           fhir_read(reference_type, reference_id)&.resource
-        elsif reference.base_uri.chomp('/') == fhir_client.instance_variable_get(:@base_service_url).chomp('/')
+        elsif reference.base_uri.chomp('/') == fhir_client.full_resource_url({}).chomp('/')
           fhir_read(reference_type, reference_id)&.resource
         else
           get(reference.reference)&.resource
         end
+      rescue DevelopmentRequestHeader::InvalidInput
+        raise
       rescue StandardError => e
         Inferno::Application['logger'].error("Unable to resolve reference #{reference.reference}")
         Inferno::Application['logger'].error(e.full_message)

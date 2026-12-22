@@ -22,11 +22,26 @@ Provide the following inputs for the server under test.
 
 * The FHIR endpoint URL for the server under test.
 * Optional OAuth credentials if the endpoint requires authorization.
+* An optional **Development request header** for sandbox testing.
 * One or more patient IDs whose records demonstrate the in-scope data elements
   for the selected IG version.
 * For the v1.0.0-ballot CarePlan search tests, the **CarePlan Category Code**
   for the records you want to retrieve. The **Inferno Reference Server** preset
   sets the **CarePlan Category Code** input to `assess-plan`.
+
+### Using a Development Request Header
+
+Both server suites accept one header in the form `Header-Name: value`, such
+as `X-Test-Tenant: sandbox`. Use **OAuth Credentials** for authorization.
+
+**Do not include any sensitive information.** Inferno includes the header in
+FHIR reads and searches, records its value in the request details, and may
+forward it to other servers when following page links or redirects.
+
+With the header configured, Inferno shows one warning per run when a test
+first opens the FHIR client. For production testing, clear the
+**Development request header** field and rerun the tests to verify that the
+server works without the header.
 
 ## Test Prerequisites
 
