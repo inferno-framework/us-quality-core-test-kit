@@ -154,6 +154,7 @@ module USQualityCoreTestKit
         input :development_request_header,
           title: 'Development request header',
           description: 'Optional header for development testing, e.g. `X-Test-Tenant: sandbox`. ' \
+                       'Do not include any sensitive information. ' \
                        'Inferno records this header and can forward it to other servers on page links or redirects. ' \
                        'Leave this field blank for production testing.',
           optional: true

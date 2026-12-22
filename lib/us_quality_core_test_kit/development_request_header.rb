@@ -7,8 +7,8 @@ module USQualityCoreTestKit
       accept accept-charset accept-encoding authorization connection content-length content-type
       cookie host proxy-authorization transfer-encoding user-agent
     ].freeze
-    WARNING = 'A custom development header is configured for this run. For production testing, clear the field and rerun ' \
-              'to verify the endpoint works without it.'
+    WARNING = 'A custom development header is configured for this run. For production testing, clear the ' \
+              '**Development request header** field and rerun the tests to verify the endpoint works without it.'
 
     class InvalidInput < Inferno::Exceptions::TestResultException
       def result
