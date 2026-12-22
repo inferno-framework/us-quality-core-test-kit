@@ -1,39 +1,39 @@
-The US Quality Core Test Kit provides server testing for the [2026 US Quality
-Core Implementation Guide v0.5.0](https://fhir.org/guides/onc/us-quality-core/).
-The server tests simulate a realistic client retrieving in-scope USCDI+ Quality
-V1 data through the FHIR RESTful API interactions required by the IG.
+The US Quality Core server tests simulate a client retrieving quality data
+through the FHIR RESTful API. In Inferno, select the suite that matches the
+implementation guide (IG) your server supports.
 
-The US Quality Core Server Suite is intended to:
+| Server suite | Data in scope | Implementation guide |
+| --- | --- | --- |
+| US Quality Core Server v0.5.0 | USCDI+ Quality V1 | [2026 guide](https://fhir.org/guides/onc/us-quality-core/en/) · [Server CapabilityStatement](https://fhir.org/guides/onc/us-quality-core/en/CapabilityStatement-us-quality-core-server.html) |
+| US Quality Core Server v1.0.0-ballot | USCDI+ Quality Draft V2 | [Ballot guide](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/) · [Server CapabilityStatement](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/CapabilityStatement-us-quality-core-server.html) |
 
-* Verify a server's support for the IG's conformance scope, including profiles
-  with USCDI+ Quality-flagged elements and inherited US Core MustSupport
-  elements.
-* Verify required `read`, `search-type`, search parameter, and combined search
-  behavior from the [US Quality Core Server
-  CapabilityStatement](https://fhir.org/guides/onc/us-quality-core/CapabilityStatement-us-quality-core-server.html).
-* Provide reusable tests for other Inferno test kits that need to check US
-  Quality Core behavior.
+The tests check support for profiles with USCDI+ Quality-flagged elements and
+inherited US Core MustSupport elements. They also verify the `read` and
+`search-type` interactions, search parameters, and parameter combinations
+required by the selected Server CapabilityStatement.
 
-This guide targets users who want to run the US Quality Core Test Kit outside
-the context of another Implementation Guide or certification criterion.
+Other Inferno test kits can reuse these tests. This guide describes how to run
+the server suite outside the context of another implementation guide or
+certification criterion.
 
 ## Testing Options
 
-Users of the server suite provide:
+Provide the following inputs for the server under test.
 
 * The FHIR endpoint URL for the server under test.
 * Optional OAuth credentials if the endpoint requires authorization.
-* One or more patient IDs whose records are expected to demonstrate support for
-  the in-scope USCDI+ Quality V1 data elements.
-
-The current generated server suite targets US Quality Core v0.5.0.
+* One or more patient IDs whose records demonstrate the in-scope data elements
+  for the selected IG version.
+* For the v1.0.0-ballot CarePlan search tests, the **CarePlan Category Code**
+  for the records you want to retrieve. The **Inferno Reference Server** preset
+  sets the **CarePlan Category Code** input to `assess-plan`.
 
 ## Test Prerequisites
 
 Servers do not need to load a fixed data set to run these tests. However, the
 server under test must expose representative data for the supplied patient IDs.
-The selected records should include enough in-scope USCDI+ Quality V1 data to
-demonstrate support for the profile elements and searches being tested.
+Choose records that exercise the profile elements and searches required by the
+selected IG version.
 
 The repository includes a Docker-based Inferno Reference Server loaded from
 `client-example-resources/` for local client testing and development. That
@@ -42,12 +42,10 @@ debugging the server tests.
 
 ## Conformance Criteria
 
-The test kit scope is intended to match the [US Quality Core conformance
-requirements](https://fhir.org/guides/onc/us-quality-core/general-requirements.html).
-The IG includes inherited QI-Core-derived artifacts to ease adoption, but the
-server suite focuses on the conformance requirements for in-scope USCDI+ Quality
-V1 data. IG artifacts outside that conformance scope are not the primary target
-of this test kit.
+Each server suite focuses on the profiles and elements in scope for its
+USCDI+ Quality data set, including QI-Core-derived profiles within that scope.
+See the [v0.5.0 general requirements](https://fhir.org/guides/onc/us-quality-core/en/general-requirements.html)
+or the [v1.0.0-ballot general requirements](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/us-quality-core-general-requirements.html).
 
 Testers may run the entire suite or selected profile groups. A selected group
 passes when the server demonstrates the required API behavior and returns

@@ -1,51 +1,46 @@
-The US Quality Core Test Kit includes a client suite for the [2026 US Quality
-Core Implementation Guide v0.5.0](https://fhir.org/guides/onc/us-quality-core/).
-The client suite simulates a conformant US Quality Core FHIR server and records
-client requests so Inferno can evaluate whether the client can retrieve
-in-scope USCDI+ Quality V1 data through the required FHIR RESTful API
-interactions.
+In the US Quality Core client suites, Inferno simulates a conformant FHIR
+server and records the client's requests for quality data through the FHIR
+RESTful API. Select the suite that matches the implementation guide (IG) your
+client supports.
 
-The US Quality Core Client Suite is intended to:
+| Client suite | Data in scope | Implementation guide |
+| --- | --- | --- |
+| US Quality Core Client v0.5.0 | [USCDI+ Quality V1](https://fhir.org/guides/onc/us-quality-core/en/uscdiquality.html) | [2026 guide](https://fhir.org/guides/onc/us-quality-core/en/) · [CapabilityStatements](https://fhir.org/guides/onc/us-quality-core/en/capability-statements.html) |
+| US Quality Core Client v1.0.0-ballot | [USCDI+ Quality Draft V2](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/uscdiquality.html) | [Ballot guide](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/) · [CapabilityStatements](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/capability-statements.html) |
 
-* Provide general testing for clients that access data from US Quality Core
-  servers.
-* Verify that a client can request profile-conformant data from Inferno's
-  simulated server.
-* Verify required read and search requests described by the [US Quality Core
-  CapabilityStatements](https://fhir.org/guides/onc/us-quality-core/capability-statements.html).
+The tests verify that the client can request profile-conformant data from
+Inferno using the read and search interactions described in the
+CapabilityStatements for the selected IG version.
 
 ## Testing Options
 
-During the Client Access step, Inferno generates a unique access token for the
-run. The client must send
-requests to the FHIR base URL displayed by Inferno and include:
+During **Client Access**, Inferno displays the FHIR base URL for the selected
+suite and generates a unique access token for the run. Send requests to that URL
+with the following header.
 
 ```text
 Authorization: Bearer <Access Token>
 ```
 
 If the client configuration asks for an access token, enter only the generated
-token value shown by Inferno. Do not include the `Bearer` scheme unless
-configuring the full HTTP header directly.
+token value shown by Inferno.
 
-The current generated client suite targets US Quality Core v0.5.0.
+### Using Postman
 
-The repository includes a generated Postman collection at
-`lib/us_quality_core_test_kit/client/generated/v0.5.0/example_client_v050.postman_collection.json`.
-This collection can be used as a demonstration client. Its `base_url` variable
-defaults to the developer-mode client-suite endpoint:
+To use Postman as a demonstration client, import the collection for your suite
+version. Both collections are in `lib/us_quality_core_test_kit/client/generated/`.
+Set the collection's `access_token` to the token from the current Client Access
+step before running it.
 
-```text
-http://localhost:4567/custom/us_quality_core_client_v050/fhir
-```
+| Postman collection | Default `base_url` (developer mode) |
+| --- | --- |
+| [v0.5.0 collection](https://raw.githubusercontent.com/inferno-framework/us-quality-core-test-kit/main/lib/us_quality_core_test_kit/client/generated/v0.5.0/example_client_v050.postman_collection.json) | `http://localhost:4567/custom/us_quality_core_client_v050/fhir` |
+| [v1.0.0-ballot collection](https://raw.githubusercontent.com/inferno-framework/us-quality-core-test-kit/main/lib/us_quality_core_test_kit/client/generated/v1.0.0-ballot/example_client_v100_ballot.postman_collection.json) | `http://localhost:4567/custom/us_quality_core_client_v100_ballot/fhir` |
 
-If using the Docker setup through the non-developer `http://localhost`
-entrypoint, update `base_url` to
-`http://localhost/custom/us_quality_core_client_v050/fhir`. For hosted Inferno
-runs, update `base_url` to the FHIR base URL shown by the Client Access step.
-The collection's `access_token` variable must match the generated access token
-shown by Inferno for the current Client Access run. Update the imported
-collection variable to the generated token before running the collection.
+For Docker runs through `http://localhost`, set `base_url` to
+`http://localhost/custom/us_quality_core_client_v050/fhir` for v0.5.0 or
+`http://localhost/custom/us_quality_core_client_v100_ballot/fhir` for v1.0.0-ballot.
+For hosted Inferno runs, use the FHIR base URL displayed during Client Access.
 
 ## Test Prerequisites
 
@@ -65,15 +60,15 @@ client system:
 * **Identifier**: `12345` with system `urn:oid:1.2.36.146.595.217.0.1`
 
 The reference server also contains related clinical data used by the generated
-client profile groups.
+client profile groups. For example, the ballot collection searches for this
+patient's CarePlan records with `category=assess-plan`.
 
 ## Conformance Criteria
 
-The test kit scope is intended to match the [US Quality Core conformance
-requirements](https://fhir.org/guides/onc/us-quality-core/general-requirements.html)
-and the IG's [USCDI+ Quality mapping](https://fhir.org/guides/onc/us-quality-core/uscdiquality.html).
-The client suite evaluates access to in-scope USCDI+ Quality V1 data, not every
-artifact included in the IG package.
+Each client suite evaluates read and search requests for the profiles in its
+IG version's USCDI+ Quality mapping. See the
+[v0.5.0 general requirements](https://fhir.org/guides/onc/us-quality-core/en/general-requirements.html)
+or the [v1.0.0-ballot general requirements](https://hl7.org/fhir/us/quality-core/1.0.0-202609-ballot/en/us-quality-core-general-requirements.html).
 
 The client tests evaluate requests received during the latest Client Access run.
 If the client makes requests for a resource type, Inferno evaluates the profile
@@ -99,5 +94,4 @@ profile groups. Testers can run the full Read & Search group or run Client
 Access followed by selected profile groups to evaluate a smaller set of client
 requests.
 
-The generated Postman collection can be used as a concrete example of the
-expected request patterns.
+For example requests for each suite version, see [Using Postman](#using-postman).
